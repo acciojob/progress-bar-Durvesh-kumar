@@ -43,7 +43,7 @@ prevBtn.onclick = () => {
     if (currentStep > 0) {
         currentStep--;
         updateProgressBar(currentStep);
-        nextBtn.disabled = false; // Enable Next button if we are not at step 5
+        nextBtn.disabled = currentStep === 5; // Enable Next button if we are not at step 5
         prevBtn.disabled = currentStep === 0; // Disable Previous button if we are at step 0
     }
 };
@@ -57,7 +57,7 @@ nextBtn.onclick = () => {
     if (currentStep < 5) {
         currentStep++;
         updateProgressBar(currentStep);
-        prevBtn.disabled = false; // Enable Previous button if we are not at step 0
+        prevBtn.disabled = currentStep === 0; // Enable Previous button if we are not at step 0
         nextBtn.disabled = currentStep === 5; // Disable Next button if we are at step 5
     }
 };
