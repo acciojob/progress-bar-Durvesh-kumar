@@ -11,7 +11,7 @@ for (let i = 0; i < 5; i++) {
 const circles = document.querySelectorAll(".circle");
 
 // current step variable to keep track of the current progress
-let currentStep = 3; // Initialize with the current step (e.g., 3)      
+let currentStep = 1; // Initialize with the current step (e.g., 1 for the first step)      
 
 // Function to update the progress bar based on the current step
 function updateProgressBar(currentStep) {
@@ -36,11 +36,15 @@ updateProgressBar(currentStep);
 // Create Previous and Next buttons
 const prevBtn = document.createElement("button");
 prevBtn.id = "prevBtn";
+prevBtn.disabled = true; // Initially disable the Previous button since we are at step 1
+
 prevBtn.textContent = "Previous";
 prevBtn.onclick = () => {
     if (currentStep > 0) {
         currentStep--;
         updateProgressBar(currentStep);
+        nextBtn.disabled = false; // Enable Next button if we are not at step 5
+        prevBtn.disabled = currentStep === 0; // Disable Previous button if we are at step 0
     }
 };
 document.querySelector(".button-container").appendChild(prevBtn);
@@ -53,6 +57,8 @@ nextBtn.onclick = () => {
     if (currentStep < 5) {
         currentStep++;
         updateProgressBar(currentStep);
+        prevBtn.disabled = false; // Enable Previous button if we are not at step 0
+        nextBtn.disabled = currentStep === 5; // Disable Next button if we are at step 5
     }
 };
 document.querySelector(".button-container").appendChild(nextBtn);
