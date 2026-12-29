@@ -51,11 +51,12 @@ document.querySelector(".button-container").appendChild(prevBtn);
 const nextBtn = document.createElement("button");
 nextBtn.textContent = "Next";
 nextBtn.id = "next";
+nextBtn.style.marginLeft = "10px"; // Add some spacing between buttons
 nextBtn.onclick = () => {
     if (currentStep < 5) {          
         currentStep++;
         updateProgressBar(currentStep);
-        prevBtn.disabled = currentStep === 0; // Enable Previous button if we are not at step 0
+        prevBtn.disabled = currentStep==0; // Enable Previous button if we are not at step 0
         nextBtn.disabled = currentStep === 5; // Disable Next button if we are at step 5
     }
 };
