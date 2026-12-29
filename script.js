@@ -1,22 +1,27 @@
-//your JS code here. If required.
-
+// Create 5 circles
 for (let i = 0; i < 5; i++) {
     const span = document.createElement("span");
     span.classList.add("circle");
-    span.id = `circle-${i+1}`;
+    span.id = `circle-${i + 1}`;
+
+    // First circle active initially
+    if (i === 0) {
+        span.classList.add("active");
+    }
+
     document.querySelector(".circles-container").appendChild(span);
 }
 
-// Get all the circles
+// Get all circles
 const circles = document.querySelectorAll(".circle");
 
-// current step variable to keep track of the current progress
-let currentStep = 1; // Initialize with the current step (e.g., 1 for the first step)      
+// Initial step
+let currentStep = 1;
 
-// Function to update the progress bar based on the current step
-function updateProgressBar(currentStep) {
+// Update progress bar
+function updateProgressBar(step) {
     circles.forEach((circle, index) => {
-        if (index < currentStep) {
+        if (index < step) {
             circle.classList.add("active");
         } else {
             circle.classList.remove("active");
@@ -24,53 +29,61 @@ function updateProgressBar(currentStep) {
     });
 }
 
-// Example usage: Update the progress bar to step 3
-updateProgressBar(currentStep);
-
-// You can call the updateProgressBar function with different step values to see the progress bar update accordingly. For example:
-// updateProgressBar(1); // Updates to step 1
-// updateProgressBar(2); // Updates to step 2
-// updateProgressBar(4); // Updates to step 4
-// updateProgressBar(5); // Updates to step 5
-
-// Create Previous and Next buttons
+// Previous Button
 const prevBtn = document.createElement("button");
 prevBtn.id = "prev";
 prevBtn.textContent = "Previous";
-prevBtn.disabled = true; 
+prevBtn.disabled = true;
+
+// Next Button
+const nextBtn = document.createElement("button");
+nextBtn.id = "next";
+nextBtn.textContent = "Next";
+nextBtn.style.marginLeft = "10px";
+nextBtn.disabled = false;
+
+// Update button states
+function updateButtons() {
+    prevBtn.disabled = currentStep === 1;
+    nextBtn.disabled = currentStep === 5;
+}
+
+// Previous click
 prevBtn.onclick = () => {
     if (currentStep > 1) {
         currentStep--;
         updateProgressBar(currentStep);
-        nextBtn.disabled = currentStep === 5; // Enable Next button if we are not at step 5
-        prevBtn.disabled = currentStep === 0; // Disable Previous button if we are at step 0
+        updateButtons();
     }
 };
-document.querySelector(".button-container").appendChild(prevBtn);
 
-const nextBtn = document.createElement("button");
-nextBtn.textContent = "Next";
-nextBtn.id = "next";
-nextBtn.disabled = false;
-nextBtn.style.marginLeft = "10px"; // Add some spacing between buttons
+// Next click
 nextBtn.onclick = () => {
-    if (currentStep < 5) {          
+    if (currentStep < 5) {
         currentStep++;
         updateProgressBar(currentStep);
-        prevBtn.disabled = currentStep==0; // Enable Previous button if we are not at step 0
-        nextBtn.disabled = currentStep === 5; // Disable Next button if we are at step 5
+        updateButtons();
     }
 };
+
+// Append buttons
+document.querySelector(".button-container").appendChild(prevBtn);
 document.querySelector(".button-container").appendChild(nextBtn);
 
-// Optional: Add some styling for the circles and active state
+// Initialize
+updateProgressBar(currentStep);
+updateButtons();
+
+// Circle styling
 const style = document.createElement("style");
+
 style.textContent = `
     .circles-container {
-        display: flex; 
+        display: flex;
         gap: 10px;
         margin-bottom: 20px;
     }
+
     .circle {
         width: 20px;
         height: 20px;
@@ -78,35 +91,30 @@ style.textContent = `
         border-radius: 50%;
         background-color: #f0f0f0;
     }
+
     .circle.active {
         background-color: #007bff;
         border-color: #007bff;
     }
 
-`;
-document.head.appendChild(style);
-
-// Optional: Add some styling for the reset button
-const buttonStyle = document.createElement("style");
-buttonStyle.textContent = `
-
     button {
         padding: 10px 20px;
         background-color: #007bff;
         color: white;
-        border: none; 
+        border: none;
         border-radius: 5px;
         cursor: pointer;
     }
-    button:hover {
+
+    button:hover:not(:disabled) {
         background-color: #0056b3;
     }
-`;
-document.head.appendChild(buttonStyle);
 
-// Optional: Add some styling for the body
-const bodyStyle = document.createElement("style");
-bodyStyle.textContent = `
+    button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
     body {
         font-family: Arial, sans-serif;
         display: flex;
@@ -117,4 +125,5 @@ bodyStyle.textContent = `
         margin: 0;
     }
 `;
-document.head.appendChild(bodyStyle);   
+
+document.head.appendChild(style);
