@@ -36,10 +36,10 @@ updateProgressBar(currentStep);
 // Create Previous and Next buttons
 const prevBtn = document.createElement("button");
 prevBtn.id = "prev";
-
 prevBtn.textContent = "Previous";
+prevBtn.disabled = true; 
 prevBtn.onclick = () => {
-    if (currentStep > 0) {
+    if (currentStep > 1) {
         currentStep--;
         updateProgressBar(currentStep);
         nextBtn.disabled = currentStep === 5; // Enable Next button if we are not at step 5
@@ -51,6 +51,7 @@ document.querySelector(".button-container").appendChild(prevBtn);
 const nextBtn = document.createElement("button");
 nextBtn.textContent = "Next";
 nextBtn.id = "next";
+nextBtn.disabled = false;
 nextBtn.style.marginLeft = "10px"; // Add some spacing between buttons
 nextBtn.onclick = () => {
     if (currentStep < 5) {          
